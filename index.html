@@ -674,6 +674,19 @@ h1 em{-webkit-background-clip:text;background-clip:text}
 
 .card .view-more{align-self:flex-start;margin:-6px 0 24px}
 
+
+/* hero card: no "L / J" monogram or "Software / Systems" label */
+.hero-card::before,.hero-card::after{content:none;display:none}
+.hero-card{padding:13px 29px 16px;border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--accent),#5d8ca7,var(--copper)) 1}
+
+/* keep each project's own colours wherever it sits in the grid */
+.card[data-project="raft"] .preview{background:linear-gradient(135deg, rgb(36, 43, 93), rgb(85, 72, 185) 62%, rgb(166, 129, 219)) !important}
+.card[data-project="educamp"] .preview{background:linear-gradient(135deg, rgb(55, 45, 101), rgb(167, 108, 157), rgb(237, 170, 146)) !important}
+.card[data-project="back2u"] .preview{background:linear-gradient(135deg, rgb(21, 60, 92), rgb(41, 138, 167), rgb(131, 214, 202)) !important}
+.card[data-project="rmis"] .preview{background:linear-gradient(135deg, rgb(29, 52, 92), rgb(83, 115, 186), rgb(156, 185, 228)) !important}
+.card[data-project="haunted"] .preview{background:linear-gradient(135deg, rgb(35, 28, 50), rgb(93, 55, 92), rgb(173, 99, 102)) !important}
+.card[data-project="tasklang"] .preview{background:linear-gradient(135deg, rgb(49, 40, 88), rgb(118, 83, 138), rgb(226, 150, 114)) !important}
+
 /* nav: highlight current section */
 .nav-links a[aria-current="true"]{color:var(--accent)}
 
@@ -693,6 +706,28 @@ body.dialog-open{overflow:hidden}
   .card:hover{transform:none}
   .btn:hover{transform:none}
 }
+
+/* ===== Screenshot gallery ===== */
+.shot-cover{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px}
+.preview > .shot-cover{width:100%;max-width:none;align-self:center}
+.shot-cover .shot{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);box-shadow:0 18px 35px rgba(23,48,42,.18);transition:transform .25s ease}
+.shot-cover:hover .shot{transform:translateY(-3px)}
+.shot-cover:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.preview > .shot-cover .shot-badge{position:absolute;right:10px;bottom:10px;width:auto;max-width:none;padding:5px 11px;border-radius:99px;background:rgba(20,24,40,.82);color:#fff;font:600 12px/1.2 system-ui,sans-serif}
+.gallery{margin:20px 0 28px}
+.g-stage{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2,#f1f1f1)}
+.g-main{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:var(--surface-2,#f1f1f1)}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,24,40,.72);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.g-nav:hover{background:rgba(20,24,40,.9)}
+.g-prev{left:10px}.g-next{right:10px}
+.g-cap{margin:12px 2px 12px;font-size:.95rem;color:var(--muted)}
+.g-cap b{color:var(--ink);font-weight:700;margin-right:6px}
+.g-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.g-thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;opacity:.62;transition:opacity .15s,border-color .15s}
+.g-thumbs button:hover{opacity:1}
+.g-thumbs button[aria-current="true"]{opacity:1;border-color:var(--accent)}
+.g-thumbs img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+@media (max-width:650px){.g-nav{width:36px;height:36px;font-size:20px}.g-main{max-height:none}}
 </style></head>
  <body>
   <nav class="nav" aria-label="Main navigation">
@@ -748,7 +783,79 @@ body.dialog-open{overflow:hidden}
      </div>
     </div>
     <div class="grid">
-     <article class="card">
+     <article class="card" data-project="back2u">
+      <div class="preview">
+       <button type="button" class="project-open shot-cover" aria-label="View all 8 Back2U screenshots">
+        <img class="shot" src="images/back2u-01-browse-and-search.webp" width="1400" height="726" alt="Back2U Find an Item page with a search bar, item type, category and date filters, and a grid of lost and found items" data-caption="Find an Item: keyword search, filters and pagination">
+        <span class="shot-badge">8 screenshots</span>
+       </button>
+      </div>
+      <div class="shot-list" hidden>
+       <img src="images/back2u-02-item-details.webp" width="1400" height="717" alt="Back2U item details page showing a lost water bottle with its description, date and location" data-caption="Item details page with the claim button" loading="lazy">
+       <img src="images/back2u-03-report-lost-item-form.webp" width="1400" height="714" alt="Back2U report a lost item form, step 1 of 3, with title, category and description fields" data-caption="Report a Lost Item: step 1 of a 3 step form" loading="lazy">
+       <img src="images/back2u-04-report-found-item-form.webp" width="1400" height="708" alt="Back2U report a found item form filled in with a calculator description and tips panel" data-caption="Report a Found Item: validated multi step form" loading="lazy">
+       <img src="images/back2u-05-my-reports-dashboard.webp" width="1400" height="435" alt="Back2U My Reports dashboard with quick actions and counts for active reports, possible matches and resolved items" data-caption="My Reports dashboard" loading="lazy">
+       <img src="images/back2u-06-report-history.webp" width="1400" height="730" alt="Back2U report history cards with status filters and Edit, Mark as Resolved and delete buttons" data-caption="Report history: filter, edit, resolve or delete" loading="lazy">
+       <img src="images/back2u-07-mark-resolved-dialog.webp" width="1400" height="713" alt="Back2U dialog asking the user to confirm marking a report as resolved" data-caption="Confirmation before marking a report resolved" loading="lazy">
+       <img src="images/back2u-08-delete-report-dialog.webp" width="1400" height="707" alt="Back2U dialog asking the user to confirm deleting a report" data-caption="Confirmation before deleting a report" loading="lazy">
+      </div>
+      <div class="body">
+       <span class="tag">Ongoing · Group project</span>
+       <h3>Back2U: Lost &amp; Found System</h3>
+       <p>A lost-and-found platform built as microservices: separate auth, item and matching services talk to each other over Kafka, with a React frontend deployed on Azure.</p>
+       <ul class="detail">
+        <li><strong>My part:</strong> the Item Service (.NET 8) and its React pages, covering eight user stories: report a lost or found item, edit, search and browse, view details, resolve, delete and My Reports.</li>
+        <li>Built photo upload to Azure Blob Storage with server-side checks (category allow-list, file-signature validation to block MIME spoofing), plus soft deletion and ownership rules. Item details never expose the owner-only hidden information, and the details page has the claim button (&ldquo;I Found This Item&rdquo; or &ldquo;This Is My Lost Item&rdquo;) that opens the claim dialog.</li>
+        <li>Published seven Kafka event types for the Matching Service, then moved publishing to a transactional outbox with a retrying relay so events are not lost if Kafka is down.</li>
+        <li>Wrote xUnit unit and integration tests, Selenium E2E tests and a JMeter load test for the Auth Service flows (registration, login, email verification, password reset, profile, account deletion, admin user management).</li>
+        <li>Set up the GitHub Actions CI/CD pipeline that builds, tests and deploys the Matching Service to Azure, and wrote the Sprint 3 DevOps documentation and deployment checklist.</li>
+       </ul>
+       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
+       <div class="chips">
+        <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">.NET 8</span><span class="chip">MySQL</span><span class="chip">Kafka</span><span class="chip">Azure</span><span class="chip">GitHub Actions</span><span class="chip">xUnit</span><span class="chip">Selenium</span><span class="chip">JMeter</span>
+       </div>
+       <div class="actions">
+        <a class="btn primary" href="https://drive.google.com/file/d/1952nUs7hIE1w_NO1GJrgSK7e_UV9zRMU/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
+       </div></div>
+     </article>
+     <article class="card" data-project="rmis">
+      <div class="preview">
+       <div class="mock browser" aria-hidden="true">
+        <div class="mock-bar">
+         <i></i><i></i><i></i><span class="mock-url"></span>
+        </div>
+        <div class="mock-body">
+         <div class="mock-side">
+          <i></i><i></i><i></i><i></i>
+         </div>
+         <div class="mock-main">
+          <div class="mock-h"></div>
+          <div class="mock-cards">
+           <i></i><i></i><i></i>
+          </div>
+          <div class="mock-line"></div>
+          <div class="mock-line short"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="body">
+       <span class="tag">Group project</span>
+       <h3>RMIS: Resource Management Information System</h3>
+       <p>A web portal for environmental quota management and certified technician services. Companies request quotas for ministry officers to review, and companies and the public can find and book verified technicians.</p>
+       <ul class="detail">
+        <li><strong>My part:</strong> the technician side of the platform: availability, public technician search, bookings and status updates, the admin booking dashboard, and technician approval.</li>
+        <li>Built technician availability management (create, view, edit, delete slots) with ownership checks and overlap detection.</li>
+        <li>Built the public technician directory: search by date and skill level, with lazy-loaded availability slots.</li>
+        <li>Built the technician bookings API restricted to <code>ROLE_TECHNICIAN</code>, with ownership checks and a status workflow (<code>PENDING</code> to <code>ACCEPTED</code> to <code>COMPLETED</code>, or <code>CANCELLED</code> with a required reason) that frees the time slot and emails the customer.</li>
+        <li>Built the admin booking dashboard with status filtering, the technician approval UI, and a fix that rejects duplicate pending quota requests and prevents redundant emails.</li>
+       </ul>
+       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
+       <div class="chips">
+        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">PostgreSQL</span>
+       </div></div>
+     </article>
+     <article class="card" data-project="raft">
       <div class="preview">
        <svg class="net-svg" viewBox="0 0 400 240" role="img" aria-label="Diagram of a three-node cluster with one elected leader node">
         <g class="net-links" stroke="currentColor" stroke-width="1.5" stroke-opacity=".5" stroke-dasharray="5 6" fill="none">
@@ -780,7 +887,40 @@ body.dialog-open{overflow:hidden}
         <a class="btn primary" href="https://youtu.be/SKEH7EbspGU" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
        </div></div>
      </article>
-     <article class="card">
+     <article class="card" data-project="haunted">
+      <div class="preview">
+       <div class="mock term" aria-hidden="true">
+        <div class="mock-bar">
+         <i></i><i></i><i></i><span class="mock-url"></span>
+        </div>
+        <pre><span class="kw">Patrol</span> → <span class="kw">Investigate</span>
+  → <span class="kw">Search</span> → <span class="kw">Patrol</span>
+<span class="kw">Chase</span> → <span class="kw">Attack</span>
+
+score = importance
+  × heard × e<sup>-age/12</sup></pre>
+       </div>
+      </div>
+      <div class="body">
+       <span class="tag">Group project</span>
+       <h3>Haunted Hospital: Survival Horror Game</h3>
+       <p>A first-person survival horror game in Unity, set in an abandoned hospital, built as a team project across two university modules: Graphics and Visualization, and Intelligent Systems. Four AI agents hunt, steal from and unsettle the player.</p>
+       <ul class="detail">
+        <li><strong>My part:</strong> the core game systems for Graphics and Visualization, and the Sound Hunter AI agent for Intelligent Systems.</li>
+        <li>Built the player: a first-person controller on a <code>CharacterController</code> with walk, sprint, jump, crouch (a slimmer body that fits through 0.9 m vents) and mouse look, a camera-centred interaction system built on an <code>IInteractable</code> interface for doors, pickups, the keypad and the key switch, and player stats (health, sanity, ammo, exit key) that other scripts react to through events.</li>
+        <li>Built the sound system: every stride and gunshot becomes a noise (footsteps scale with speed, so crouching is nearly silent and sprinting carries far), and noise spreads through the building’s waypoint graph with Dijkstra’s algorithm. Closed doors and barricades muffle it, and walls block it.</li>
+        <li>Built the Sound Hunter, an enemy that cannot see and finds the player purely by hearing. It scores each sound by importance, loudness and age, remembers only the best few, and acts through a six-state machine (Patrol, Investigate, Search, Chase, Attack, Dead) with a custom A* pathfinder that opens doors, avoids locked ones and re-plans when the level changes.</li>
+        <li>Kept the AI separate from movement, animation and audio, and documented the maths, tuning values and edge cases in the agent’s README.</li>
+       </ul>
+       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
+       <div class="chips">
+        <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">A*</span><span class="chip">Dijkstra</span><span class="chip">State machines</span><span class="chip">Git LFS</span>
+       </div>
+       <div class="actions">
+        <a class="btn primary" href="https://drive.google.com/file/d/1p0LLzRi7Bss6pVZtHZUs705dyN_Qbvps/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
+       </div></div>
+     </article>
+     <article class="card" data-project="educamp">
       <div class="preview">
        <div class="mock browser" aria-hidden="true">
         <div class="mock-bar">
@@ -820,113 +960,7 @@ body.dialog-open{overflow:hidden}
         <a class="btn primary" href="https://drive.google.com/file/d/1il8i1fCoOJeup-aM2I2uolRZGlHv7B9Y/view?usp=sharing" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
        </div></div>
      </article>
-     <article class="card">
-      <div class="preview">
-       <div class="mock panel" aria-hidden="true">
-        <div class="mock-search">
-         <i></i><span></span>
-        </div>
-        <div class="mock-row">
-         <b class="pill"></b><span class="bar"></span><span class="bar s"></span>
-        </div>
-        <div class="mock-row">
-         <b class="pill dim"></b><span class="bar"></span><span class="bar s"></span>
-        </div>
-        <div class="mock-row">
-         <b class="pill dim"></b><span class="bar"></span><span class="bar s"></span>
-        </div>
-       </div>
-      </div>
-      <div class="body">
-       <span class="tag">Ongoing · Group project</span>
-       <h3>Back2U: Lost &amp; Found System</h3>
-       <p>A lost-and-found platform built as microservices: separate auth, item and matching services talk to each other over Kafka, with a React frontend deployed on Azure.</p>
-       <ul class="detail">
-        <li><strong>My part:</strong> the Item Service (.NET 8) and its React pages, covering eight user stories: report a lost or found item, edit, search and browse, view details, resolve, delete and My Reports.</li>
-        <li>Built photo upload to Azure Blob Storage with server-side checks (category allow-list, file-signature validation to block MIME spoofing), plus soft deletion and ownership rules. Item details never expose the owner-only hidden information.</li>
-        <li>Published seven Kafka event types for the Matching Service, then moved publishing to a transactional outbox with a retrying relay so events are not lost if Kafka is down.</li>
-        <li>Wrote xUnit unit and integration tests, Selenium E2E tests and a JMeter load test for the Auth Service flows (registration, login, email verification, password reset, profile, account deletion, admin user management).</li>
-        <li>Set up the GitHub Actions CI/CD pipeline that builds, tests and deploys the Matching Service to Azure, and wrote the Sprint 3 DevOps documentation and deployment checklist.</li>
-       </ul>
-       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
-       <div class="chips">
-        <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">.NET 8</span><span class="chip">MySQL</span><span class="chip">Kafka</span><span class="chip">Azure</span><span class="chip">GitHub Actions</span><span class="chip">xUnit</span><span class="chip">Selenium</span><span class="chip">JMeter</span>
-       </div>
-       <div class="actions">
-        <a class="btn primary" href="https://drive.google.com/file/d/1952nUs7hIE1w_NO1GJrgSK7e_UV9zRMU/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
-       </div></div>
-     </article>
-     <article class="card">
-      <div class="preview">
-       <div class="mock browser" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <div class="mock-body">
-         <div class="mock-side">
-          <i></i><i></i><i></i><i></i>
-         </div>
-         <div class="mock-main">
-          <div class="mock-h"></div>
-          <div class="mock-cards">
-           <i></i><i></i><i></i>
-          </div>
-          <div class="mock-line"></div>
-          <div class="mock-line short"></div>
-         </div>
-        </div>
-       </div>
-      </div>
-      <div class="body">
-       <span class="tag">Group project</span>
-       <h3>RMIS: Resource Management Information System</h3>
-       <p>A web portal for environmental quota management and certified technician services. Companies request quotas for ministry officers to review, and companies and the public can find and book verified technicians.</p>
-       <ul class="detail">
-        <li><strong>My part:</strong> the technician side of the platform: availability, public technician search, bookings and status updates, the admin booking dashboard, and technician approval.</li>
-        <li>Built technician availability management (create, view, edit, delete slots) with ownership checks and overlap detection.</li>
-        <li>Built the public technician directory: search by date and skill level, with lazy-loaded availability slots.</li>
-        <li>Built the technician bookings API restricted to <code>ROLE_TECHNICIAN</code>, with ownership checks and a status workflow (<code>PENDING</code> to <code>ACCEPTED</code> to <code>COMPLETED</code>, or <code>CANCELLED</code> with a required reason) that frees the time slot and emails the customer.</li>
-        <li>Built the admin booking dashboard with status filtering, the technician approval UI, and a fix that rejects duplicate pending quota requests and prevents redundant emails.</li>
-       </ul>
-       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
-       <div class="chips">
-        <span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">PostgreSQL</span>
-       </div></div>
-     </article>
-     <article class="card">
-      <div class="preview">
-       <div class="mock term" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <pre><span class="kw">Patrol</span> → <span class="kw">Investigate</span>
-  → <span class="kw">Search</span> → <span class="kw">Patrol</span>
-<span class="kw">Chase</span> → <span class="kw">Attack</span>
-
-score = importance
-  × heard × e<sup>-age/12</sup></pre>
-       </div>
-      </div>
-      <div class="body">
-       <span class="tag">Group project</span>
-       <h3>Haunted Hospital: Survival Horror Game</h3>
-       <p>A first-person survival horror game in Unity, set in an abandoned hospital, built as a team project across two university modules: Graphics and Visualization, and Intelligent Systems. Four AI agents hunt, steal from and unsettle the player.</p>
-       <ul class="detail">
-        <li><strong>My part:</strong> the core game systems for Graphics and Visualization, and the Sound Hunter AI agent for Intelligent Systems.</li>
-        <li>Built the player: a first-person controller on a <code>CharacterController</code> with walk, sprint, jump, crouch (a slimmer body that fits through 0.9 m vents) and mouse look, a camera-centred interaction system built on an <code>IInteractable</code> interface for doors, pickups, the keypad and the key switch, and player stats (health, sanity, ammo, exit key) that other scripts react to through events.</li>
-        <li>Built the sound system: every stride and gunshot becomes a noise (footsteps scale with speed, so crouching is nearly silent and sprinting carries far), and noise spreads through the building’s waypoint graph with Dijkstra’s algorithm. Closed doors and barricades muffle it, and walls block it.</li>
-        <li>Built the Sound Hunter, an enemy that cannot see and finds the player purely by hearing. It scores each sound by importance, loudness and age, remembers only the best few, and acts through a six-state machine (Patrol, Investigate, Search, Chase, Attack, Dead) with a custom A* pathfinder that opens doors, avoids locked ones and re-plans when the level changes.</li>
-        <li>Kept the AI separate from movement, animation and audio, and documented the maths, tuning values and edge cases in the agent’s README.</li>
-       </ul>
-       <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
-       <div class="chips">
-        <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">A*</span><span class="chip">Dijkstra</span><span class="chip">State machines</span><span class="chip">Git LFS</span>
-       </div>
-       <div class="actions">
-        <a class="btn primary" href="https://drive.google.com/file/d/1p0LLzRi7Bss6pVZtHZUs705dyN_Qbvps/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Watch full demo</a>
-       </div></div>
-     </article>
-     <article class="card">
+     <article class="card" data-project="tasklang">
       <div class="preview">
        <div class="mock term" aria-hidden="true">
         <div class="mock-bar">
@@ -1123,11 +1157,34 @@ score = importance
   var closeBtn=dlg.querySelector('.project-close');
   var opener=null;
 
+  function buildGallery(card){
+    var imgs=[card.querySelector('.preview .shot')].concat([].slice.call(card.querySelectorAll('.shot-list img')));
+    var g=document.createElement('div'); g.className='gallery';
+    g.innerHTML='<div class="g-stage"><button type="button" class="g-nav g-prev" aria-label="Previous screenshot">&#8249;</button><img class="g-main" alt=""><button type="button" class="g-nav g-next" aria-label="Next screenshot">&#8250;</button></div><p class="g-cap" aria-live="polite"></p><div class="g-thumbs"></div>';
+    var main=g.querySelector('.g-main'), cap=g.querySelector('.g-cap'), th=g.querySelector('.g-thumbs'), cur=0, btns=[];
+    function show(i){
+      cur=(i+imgs.length)%imgs.length;
+      main.src=imgs[cur].src; main.alt=imgs[cur].alt;
+      cap.innerHTML=''; var b=document.createElement('b'); b.textContent=(cur+1)+' / '+imgs.length; cap.appendChild(b); cap.appendChild(document.createTextNode(imgs[cur].getAttribute('data-caption')||''));
+      btns.forEach(function(x,k){ if(k===cur) x.setAttribute('aria-current','true'); else x.removeAttribute('aria-current'); });
+    }
+    imgs.forEach(function(im,k){
+      var t=document.createElement('button'); t.type='button'; t.setAttribute('aria-label','Show screenshot '+(k+1));
+      var ti=document.createElement('img'); ti.src=im.src; ti.alt=''; t.appendChild(ti);
+      t.addEventListener('click',function(){show(k)}); th.appendChild(t); btns.push(t);
+    });
+    g.querySelector('.g-prev').addEventListener('click',function(){show(cur-1)});
+    g.querySelector('.g-next').addEventListener('click',function(){show(cur+1)});
+    g._step=function(d){show(cur+d)};
+    show(0);
+    return g;
+  }
   function build(card){
     box.innerHTML='';
     var prev=card.querySelector('.preview').cloneNode(true);
     var bg=getComputedStyle(card.querySelector('.preview')).backgroundImage;
     prev.style.setProperty('background',bg,'important');
+    if(card.querySelector('.shot-list')) prev=buildGallery(card);
     var tag=card.querySelector('.tag').cloneNode(true);
     var h2=document.createElement('h2');
     h2.id='project-detail-title';
@@ -1163,6 +1220,11 @@ score = importance
   document.addEventListener('keydown',function(e){
     if(dlg.getAttribute('aria-hidden')!=='false') return;
     if(e.key==='Escape'){closeDlg();return;}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      var gg=dlg.querySelector('.gallery');
+      if(gg&&gg._step){e.preventDefault();gg._step(e.key==='ArrowRight'?1:-1);}
+      return;
+    }
     if(e.key==='Tab'){
       var f=[].slice.call(dlg.querySelectorAll('a[href],button')).filter(function(x){return x.offsetParent!==null});
       if(!f.length) return;
