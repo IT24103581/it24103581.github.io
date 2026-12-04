@@ -820,24 +820,18 @@ body.dialog-open{overflow:hidden}
      </article>
      <article class="card" data-project="rmis">
       <div class="preview">
-       <div class="mock browser" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <div class="mock-body">
-         <div class="mock-side">
-          <i></i><i></i><i></i><i></i>
-         </div>
-         <div class="mock-main">
-          <div class="mock-h"></div>
-          <div class="mock-cards">
-           <i></i><i></i><i></i>
-          </div>
-          <div class="mock-line"></div>
-          <div class="mock-line short"></div>
-         </div>
-        </div>
-       </div>
+       <button type="button" class="project-open shot-cover" aria-label="View all 7 RMIS screenshots">
+        <img class="shot" src="images/rmis/rmis-00-technician-dashboard.webp" width="1400" height="875" alt="RMIS technician dashboard with booking counts, open slots and quick links" data-caption="Technician dashboard">
+        <span class="shot-badge">7 screenshots</span>
+       </button>
+      </div>
+      <div class="shot-list" hidden>
+       <img src="images/rmis/rmis-01-technician-availability.webp" width="1400" height="1069" alt="RMIS technician availability page listing time slots marked available or booked" data-caption="Technician availability: add, edit and delete future slots" loading="lazy">
+       <img src="images/rmis/rmis-02-public-directory.webp" width="1400" height="875" alt="RMIS public technician directory with date, skill level, specialization and district filters and technician cards" data-caption="Public technician directory: I built the search API and the first version of this page, a teammate later restyled the UI" loading="lazy">
+       <img src="images/rmis/rmis-03-technician-bookings.webp" width="1400" height="875" alt="RMIS technician bookings list with status tabs and ticket cards" data-caption="Technician bookings with status filters" loading="lazy">
+       <img src="images/rmis/rmis-04-technician-booking-detail.webp" width="1400" height="875" alt="RMIS booking detail page showing the current status and Accept Booking and Cancel Booking buttons" data-caption="Booking detail with accept and cancel actions" loading="lazy">
+       <img src="images/rmis/rmis-05-admin-bookings.webp" width="1400" height="875" alt="RMIS admin booking management table with status filter" data-caption="Admin booking dashboard with status filtering" loading="lazy">
+       <img src="images/rmis/rmis-06-admin-technician-approval.webp" width="1400" height="875" alt="RMIS admin dialog showing a technician profile with Approve Application and Reject buttons" data-caption="Admin technician approval: review a profile, then approve or reject" loading="lazy">
       </div>
       <div class="body">
        <span class="tag">Group project</span>
