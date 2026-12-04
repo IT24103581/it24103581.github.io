@@ -919,35 +919,34 @@ score = importance
      </article>
      <article class="card" data-project="educamp">
       <div class="preview">
-       <div class="mock browser" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <div class="mock-body">
-         <div class="mock-side">
-          <i></i><i></i><i></i><i></i>
-         </div>
-         <div class="mock-main">
-          <div class="mock-h"></div>
-          <div class="mock-cards">
-           <i></i><i></i><i></i>
-          </div>
-          <div class="mock-line"></div>
-          <div class="mock-line short"></div>
-         </div>
-        </div>
-       </div>
+       <button type="button" class="project-open shot-cover" aria-label="View all 12 EduCamp screenshots">
+        <img class="shot" src="images/educamp/educamp-assignment-management.webp" width="992" height="761" alt="EduCamp teacher dashboard showing My Assignments with due dates, max points and View Submissions buttons" data-caption="Teacher view: assignment management">
+        <span class="shot-badge">12 screenshots</span>
+       </button>
+      </div>
+      <div class="shot-list" hidden>
+       <img src="images/educamp/educamp-create-assignment.webp" width="1018" height="762" alt="EduCamp Create New Assignment dialog with title, description, due date, maximum points, class and file fields" data-caption="Create assignment dialog with due date, points and optional file" loading="lazy">
+       <img src="images/educamp/educamp-student-submissions.webp" width="1030" height="750" alt="EduCamp teacher view of a submitted English essay with grading actions" data-caption="Teacher view: student submissions to review" loading="lazy">
+       <img src="images/educamp/educamp-grade-submission.webp" width="1011" height="723" alt="EduCamp Grade Submission dialog with grade points and feedback fields" data-caption="Grade submission dialog with points and feedback" loading="lazy">
+       <img src="images/educamp/educamp-student-assignments.webp" width="1006" height="486" alt="EduCamp student view of available assignments with due dates, max points and Submit Work buttons" data-caption="Student view: available assignments" loading="lazy">
+       <img src="images/educamp/educamp-my-submissions.webp" width="997" height="455" alt="EduCamp student My Submissions tab showing a submitted essay with download and preview buttons" data-caption="Student view: my submissions with search, status filter, download and preview" loading="lazy">
+       <img src="images/educamp/educamp-login.webp" width="967" height="556" alt="EduCamp login page with email and password fields" data-caption="Login page (session-based authentication)" loading="lazy">
+       <img src="images/educamp/educamp-register-student.webp" width="872" height="742" alt="EduCamp Register As Student form" data-caption="Student registration" loading="lazy">
+       <img src="images/educamp/educamp-register-teacher.webp" width="969" height="768" alt="EduCamp Register Teacher form with an automatically generated teacher number" data-caption="Teacher registration: I built the backend and validation, a teammate built this form" loading="lazy">
+       <img src="images/educamp/educamp-student-dashboard.webp" width="1121" height="531" alt="EduCamp student dashboard with today&#x27;s classes and quick action cards" data-caption="Student dashboard: today&#x27;s classes and quick actions" loading="lazy">
+       <img src="images/educamp/educamp-student-profile.webp" width="999" height="765" alt="EduCamp student profile page with personal, academic, contact and profile information" data-caption="Student profile: personal, academic and contact information" loading="lazy">
+       <img src="images/educamp/educamp-admin-teacher-records.webp" width="1524" height="593" alt="EduCamp admin Teacher Records table with edit and delete buttons" data-caption="Admin view: teacher records with edit and delete" loading="lazy">
       </div>
       <div class="body">
        <span class="tag">Group project</span>
        <h3>EduCamp: Tuition Management System</h3>
        <p>A tuition management platform built with Spring&nbsp;Boot and React for managing students, teachers, classes and assignments.</p>
        <ul class="detail">
-        <li><strong>My part:</strong> the authentication and assignment modules: session-based login with Spring Security and BCrypt, role-checked REST APIs, and the full assignment workflow, plus the matching React pages.</li>
+        <li><strong>My part:</strong> accounts and security, the full assignment workflow, and the student dashboard, student profile and admin teacher management pages, each with its backend and React screens.</li>
         <li>Designed the Student / Teacher / Admin user hierarchy with JPA joined-table inheritance, and built registration with validation, sequential student IDs and generated temporary passwords for teachers.</li>
         <li>Built server-side sessions with HTTP-only cookies, 24-hour sliding expiry, scheduled cleanup and a custom authentication filter.</li>
         <li>Built assignment and submission APIs: teachers post assignments with files, students submit, and teachers grade with feedback, with file download and preview.</li>
-        <li>Built the React login, signup, student dashboard, profile, submissions and teacher assignment pages.</li>
+        <li>Built the React login, student and admin sign-up, student dashboard and profile, submissions, teacher assignment pages, and the admin teacher records page (list, search, edit, delete).</li>
        </ul>
        <button type="button" class="btn project-open view-more">View full contribution <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button>
        <div class="chips">
