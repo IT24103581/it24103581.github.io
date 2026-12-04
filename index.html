@@ -884,17 +884,20 @@ body.dialog-open{overflow:hidden}
      </article>
      <article class="card" data-project="haunted">
       <div class="preview">
-       <div class="mock term" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <pre><span class="kw">Patrol</span> → <span class="kw">Investigate</span>
-  → <span class="kw">Search</span> → <span class="kw">Patrol</span>
-<span class="kw">Chase</span> → <span class="kw">Attack</span>
-
-score = importance
-  × heard × e<sup>-age/12</sup></pre>
-       </div>
+       <button type="button" class="project-open shot-cover" aria-label="View all 9 Haunted Hospital screenshots">
+        <img class="shot" src="images/haunted/haunted-hunter-in-room.webp" width="1175" height="592" alt="First-person view in a dim hospital ward with beds, an IV stand and a wheelchair, where a pale Hunter zombie stands near a blood-stained bed" data-caption="The Sound Hunter in the ward: it cannot see, it only reacts to noise">
+        <span class="shot-badge">9 screenshots</span>
+       </button>
+      </div>
+      <div class="shot-list" hidden>
+       <img src="images/haunted/haunted-door-interaction.webp" width="1172" height="597" alt="A closed dark hospital door with the prompt Press E to open, and the health, sanity, ammo and key HUD in the corner" data-caption="Interaction system: aim at a door and the prompt appears (doors implement the IInteractable interface)" loading="lazy">
+       <img src="images/haunted/haunted-note-interaction.webp" width="1287" height="617" alt="A cluttered hospital desk with a phone, pill bottles and a paper note, with the prompt Press E to pick up the note" data-caption="The same system handles pickups, such as this note on a desk" loading="lazy">
+       <img src="images/haunted/haunted-barricaded-corridor.webp" width="1167" height="592" alt="A dark hospital corridor with two doorways boarded up by planks, and the HUD showing health, sanity, ammo and a collected key" data-caption="Barricaded doorways: breaking one makes noise that the Hunter can hear" loading="lazy">
+       <img src="images/haunted/haunted-player-prefab.webp" width="1600" height="899" alt="Unity editor showing the Player prefab with the Player Controller script's walk, sprint and crouch settings and the game view of a corridor" data-caption="Player prefab in Unity: movement, crouch and camera settings, plus the interactor, stats, noise emitter and footstep noise components" loading="lazy">
+       <img src="images/haunted/haunted-debug-sound-graph.webp" width="1175" height="592" alt="Debug view of the hospital showing the waypoint graph as cyan nodes and white lines, with a Hunter label reading Patrol and targeting a footstep" data-caption="Debug view of the waypoint graph that sound travels through; the Hunter is on Patrol, targeting a footstep sound" loading="lazy">
+       <img src="images/haunted/haunted-debug-gunshot-score.webp" width="1172" height="595" alt="Debug view with a yellow sphere marking a gunshot and a label reading Gunshot score 2.4 above the waypoint graph" data-caption="Debug view: a gunshot appears as a noise event and the Hunter scores it 2.4 by loudness, importance and age" loading="lazy">
+       <img src="images/haunted/haunted-hunter-settings.webp" width="1600" height="899" alt="Unity inspector showing the Hunter settings asset with memory, noise importance, patrol, chase and attack values next to a close-up of the Hunter" data-caption="Hunter settings asset: memory, per-sound importance, patrol, chase and attack values are all tunable without touching code" loading="lazy">
+       <img src="images/haunted/haunted-hunter-state-log.webp" width="1600" height="899" alt="Unity console log showing the Hunter hearing a gunshot, investigating it, then chasing and attacking the player" data-caption="Hunter state log: heard a gunshot, Investigate, then Chase and Attack" loading="lazy">
       </div>
       <div class="body">
        <span class="tag">Group project</span>
