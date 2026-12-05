@@ -800,7 +800,7 @@ body.dialog-open{overflow:hidden}
        <img src="images/back2u/back2u-08-delete-report-dialog.webp" width="1400" height="707" alt="Back2U dialog asking the user to confirm deleting a report" data-caption="Confirmation before deleting a report" loading="lazy">
       </div>
       <div class="body">
-       <span class="tag">Ongoing · Group project</span>
+       <span class="tag">Group project</span>
        <h3>Back2U: Lost &amp; Found System</h3>
        <p>A lost-and-found platform built as microservices: separate auth, item and matching services talk to each other over Kafka, with a React frontend deployed on Azure.</p>
        <ul class="detail">
@@ -959,18 +959,17 @@ body.dialog-open{overflow:hidden}
      </article>
      <article class="card" data-project="tasklang">
       <div class="preview">
-       <div class="mock term" aria-hidden="true">
-        <div class="mock-bar">
-         <i></i><i></i><i></i><span class="mock-url"></span>
-        </div>
-        <pre><span class="kw">TASK</span> backupDatabase {
-  <span class="kw">BACKUP</span>
-  <span class="kw">RUN</span> "backup_db.sh"
-  <span class="kw">AFTER</span> cleanTempFiles
-  <span class="kw">IF</span> success
-  <span class="kw">TIMEOUT</span> <span class="num">600</span>
-}</pre>
-       </div>
+       <button type="button" class="project-open shot-cover" aria-label="View all 6 TaskLang++ screenshots">
+        <img class="shot" src="images/tasklang/tasklang-cicd-pipeline.webp" width="1503" height="786" alt="TaskLang++ source for a six task CI/CD pipeline next to its terminal output showing each task running in dependency order with retry, timeout and notify settings" data-caption="A CI/CD pipeline program: tasks run in dependency order with retries, timeouts and notifications">
+        <span class="shot-badge">6 screenshots</span>
+       </button>
+      </div>
+      <div class="shot-list" hidden>
+       <img src="images/tasklang/tasklang-simple-daily-task.webp" width="1535" height="482" alt="TaskLang++ source for a daily report task next to the terminal output showing it parsed and executed" data-caption="A simple daily task parsed and executed" loading="lazy">
+       <img src="images/tasklang/tasklang-before-resolved.webp" width="1535" height="490" alt="TaskLang++ source using BEFORE next to the terminal output showing initApp now depends on setupDB" data-caption="BEFORE is resolved into a dependency: initApp now depends on setupDB" loading="lazy">
+       <img src="images/tasklang/tasklang-circular-dependency.webp" width="1535" height="548" alt="TaskLang++ source with three tasks depending on each other in a cycle next to the terminal output showing the cycle detected and execution aborted" data-caption="Circular dependency detected and reported, so nothing executes" loading="lazy">
+       <img src="images/tasklang/tasklang-duplicate-task.webp" width="1535" height="458" alt="TaskLang++ source with two tasks named backupDB next to the terminal output showing a semantic error for the duplicate name" data-caption="Semantic error: duplicate task names are rejected" loading="lazy">
+       <img src="images/tasklang/tasklang-syntax-error.webp" width="1535" height="671" alt="TaskLang++ source with RUN missing its argument next to the terminal output showing a parser error on line 4" data-caption="Syntax error: RUN with no argument is reported with its line number" loading="lazy">
       </div>
       <div class="body">
        <span class="tag">Individual project</span>
